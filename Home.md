@@ -1,1 +1,1 @@
-Welcome to the eventaservo wiki!
+* Kiel [instali](https://github.com/shayani/eventaservo/wiki/Instali) Eventa Servo en via komputilo
