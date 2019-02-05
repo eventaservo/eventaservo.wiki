@@ -24,7 +24,7 @@ La landkoda listo troviĝas en https://eo.wikipedia.org/wiki/ISO_3166-1.
 
 ## UUID
 
-Ĉiuj eventoj havas unikan UUID kodon. Oni povas elŝulti la detaojn de specifa evento laŭ ĝia UUID kodo.
+Ĉiuj eventoj havas unikan UUID kodon. Oni povas elŝulti specifan eventon laŭ ĝia UUID kodo.
 
 **Ekzemplo:**
 
