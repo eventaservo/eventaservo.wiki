@@ -1,0 +1,30 @@
+# Kiel uzi la API?
+
+Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via persona paĝo de Eventa Servo. Aliĝu al Eventa Servo por krei API kodon.
+
+## Listigi eventojn per API
+
+Sendu a _GET Request_ al tiu specifa paĝo kun la necesaj informoj:
+
+`https://eventaservo.org/api/v1/events.json?user_email=VIA_RETPOŜTADRESO&user_token=VIA_API_KODO&komenca_dato=DATO&fina_dato=DATO`
+
+La komenca kaj fina datoj devas esti laŭ tiu formato: 
+`JJJJ-MM-TT`
+
+**Ekzemplo:**
+Listigi ĉiuj eventoj inter la 1-a kaj la 31-a de januaro 2019.
+`komenca_dato=2019-01-01&fina_dato=2019-01-31`
+
+Oni povas elekti la landojn kiu volas listigi la eventoj. Simple aldonu la parametron:
+`landa_kodo=fr`
+
+La landkoda listo troviĝas en https://eo.wikipedia.org/wiki/ISO_3166-1.
+
+## UUID
+
+Ĉiuj eventoj havas unikan UUID kodon. Oni povas elŝulti la detaojn de specifa evento laŭ ĝia UUID kodo.
+
+**Ekzemplo:**
+`https://eventaservo.org/api/v1/events.json?user_email=VIA_RETPOŜTADRESO&user_token=VIA_API_KODO&uuid=aaf22941-0ed3-4197-99ce-708844adfee4`
+
+Kiam oni uzas UUID kodon, ne devas aldoni aliajn parametrojn, kiel _komenca_dato_, _fina_dato_ aŭ _landa_kodo_.
