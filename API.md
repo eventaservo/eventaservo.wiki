@@ -4,7 +4,7 @@ Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via persona paĝo de 
 
 ## Listigi eventojn per API
 
-Sendu a _GET Request_ al tiu specifa paĝo kun la necesaj informoj:
+Sendu _GET Request_ al tiu specifa adreso kun la necesaj informoj:
 
 `https://eventaservo.org/api/v1/events.json?user_email=VIA_RETPOŜTADRESO&user_token=VIA_API_KODO&komenca_dato=DATO&fina_dato=DATO`
 
