@@ -7,7 +7,7 @@ Per la abonado de landa kalendaro, ĉiuj elektitaj landaj eventoj estos aŭtomat
 ### Google Calendar
 
 **1) Vizitu la paĝon de [Google Calendar](https://calendar.google.com) kaj ensalutu.**
-/Users/shayani/Desktop/GC1.png
+
 **2) Klaku sur la 3 punktoj.**
 
 **3) Klaku sur "From URL".**
