@@ -8,9 +8,9 @@ Per la abonado de landa kalendaro, ĉiuj elektitaj landaj eventoj estos aŭtomat
 
 **1) Vizitu la paĝon de [Google Calendar](https://calendar.google.com) kaj ensalutu.**
 
-**2) Klaku sur la 3 punktoj.**
+**2) Alklaku sur la 3 punktoj.**
 
-**3) Klaku sur "From URL".**
+**3) Alklaku sur "From URL".**
 
 **4) Uzu la ligilon kiu Eventa Servo montris al vi**
 
@@ -20,7 +20,7 @@ Per la abonado de landa kalendaro, ĉiuj elektitaj landaj eventoj estos aŭtomat
 
 **1) Malfermu la programon _Calendar_.**
 
-**2) En la menuo _File_, klaku sur _New calendar subscription_**
+**2) En la menuo _File_, alklaku sur _New calendar subscription_**
 
 **3) Uzu la ligilon kiu Eventa Servo montris al vi**
 
