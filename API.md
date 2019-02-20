@@ -1,6 +1,6 @@
 # Kiel uzi la API?
 
-Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via persona paĝo de Eventa Servo. Aliĝu al Eventa Servo por krei API kodon.
+Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via [persona paĝo](https://eventaservo.org/users/edit) de Eventa Servo. Aliĝu al Eventa Servo por krei API kodon.
 
 ## Listigi eventojn per API
 
