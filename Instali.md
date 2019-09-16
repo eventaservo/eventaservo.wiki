@@ -34,7 +34,8 @@ Kreu la datumbazon en Postgres
 
     sudo -u postgres psql
     create user eventaservo password 'eventaservopv';
-    create database eventaservo_devel owner eventaservo;
+    alter user eventaservo WITH superuser;
+    create database eventaservo owner eventaservo;
 
 ### Git clone
 
@@ -72,6 +73,14 @@ En ĝi, aldoni la jenajn lineojn:
     # Vi devas krei novan IPInfo API KEY en ipinfo.io (senpage)
     ipinfo_key: VIA_IPINFO_KEY
 
-Se vi ne uzos SSL, redaktu en la dosieron `config/enviornments/development.rb' kaj ŝanĝu tion al:
+Se vi ne havas SSL Certificate, redaktu en la dosieron `config/enviornments/development.rb' kaj ŝanĝu tion al:
 
     config.force_ssl = false
+
+### Rails
+
+    rails db:migrate
+    rails db:seed
+    rails server -b '0.0.0.0'
+
+Vizitu la paĝon http://SERVILO_IP_ADRESO:3000
