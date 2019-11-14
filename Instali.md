@@ -7,9 +7,16 @@ Klonu Eventan Servon el Github
 
 `git clone https://github.com/eventaservo/eventaservo.git`
 
-Startu ES per Docker:
+Se estas la unua fojo kiu vi uzas ES per Docker:
 
-    docker-compose build
+    docker-compose up -d db redis
+    docker-compose run app yarn
+    docker-compose run app bundle exec rails db:migrate 
+    docker-compose run app bundle exec rails db:seed
+    docker-compose up
+
+Post tio, la sekvaj fojoj vi povas startigi Docker per:
+
     docker-compose up
 
 Vizitu la retejon `https://localhost:3000`
