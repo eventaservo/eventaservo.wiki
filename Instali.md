@@ -1,11 +1,33 @@
-Necesaj iloj
-===
+Oni povas instali Eventa-Servon por helpi la programadon multmaniere. La plej facila maniero estas per Docker.
+
+# per Docker
+Instalu Docker el www.docker.com
+
+Klonu Eventan Servon el Github
+
+`git clone https://github.com/eventaservo/eventaservo.git`
+
+Startu ES per Docker:
+
+    docker-compose build
+    docker-compose up
+
+Vizitu la retejon `https://localhost:3000`
+
+Defaŭlta uzant-nomo: admin@eventaservo.org
+
+Defaŭlta pasvorto: administranto
+
+
+# per aldonado de ĉiuj ilojn en la komputilo
+## Necesaj iloj
+
 * Ruby >= 2.6.1
 * Ruby on Rails 5.2
 * PostgreSQL >= v11
 
-Kiel instali?
-===
+## Kiel instali?
+
 
 Jen la paŝoj por instali en Linux Ubuntu 18.04 LTS.
 
