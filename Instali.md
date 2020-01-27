@@ -9,6 +9,7 @@ Klonu Eventan Servon el Github
 
 Se estas la unua fojo kiu vi uzas ES per Docker:
 
+    cp .env.sample .env
     docker-compose up -d db redis
     docker-compose run app yarn
     docker-compose run app bundle exec rails db:migrate 
