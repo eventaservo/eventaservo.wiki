@@ -7,16 +7,41 @@ Klonu Eventan Servon el Github
 
 `git clone https://github.com/eventaservo/eventaservo.git`
 
-Se estas la unua fojo kiu vi uzas ES per Docker:
+Kreu la necesajn sekurdosierojn:
 
+```
+mkdir certs
+openssl req -x509 -out certs/certificate.crt -keyout certs/private.key -newkey rsa:2048 -nodes -sha256 -subj '/CN=localhost' -extensions EXT -config <( \
+printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:localhost\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth")
+```
+
+Se estas la unua fojo kiu vi uzas ES per Docker, faru:
+    
+    rm config/credentials.yml.enc
     cp .env.sample .env
+    docker-compose build
+    docker-compose run -e EDITOR="nano" app bin/rails credentials:edit
+
+La lasta instrukcio helpas vin agordi la dosieron `config/credentials.yml.enc`. Vi devas enmeti la jenajn agordojn:
+
+    database:
+        development:
+            username: eventaservo
+            password: eventaservo
+
+    # Vi devas krei novan Google Maps API Key en console.google.com (senpage)
+    google_maps_key: VIA_GOOGLE_MAPS_API_KEY
+
+    # Vi devas krei novan IPInfo API KEY en ipinfo.io (senpage)
+    ipinfo_key: VIA_IPINFO_KEY
+
+Laste, ekagordu la datumbazo per:
+
     docker-compose up -d db redis
-    docker-compose run app yarn
     docker-compose run app bundle exec rails db:migrate 
     docker-compose run app bundle exec rails db:seed
-    docker-compose up
 
-Post tio, la sekvaj fojoj vi povas startigi Docker per:
+Post tio, la sekvaj fojoj vi povas startigi uzante Docker per:
 
     docker-compose up
 
