@@ -16,11 +16,21 @@ Listigi ĉiuj eventoj inter la 1-a kaj la 31-a de januaro 2019.
 
 `https://eventaservo.org/api/v1/events.json?user_email=VIA_RETPOŜTADRESO&user_token=VIA_API_KODO&komenca_dato=2019-01-01&fina_dato=2019-01-31`
 
+### Filtri laŭ landoj
+
 Oni povas elekti la landojn kiu volas listigi la eventoj. Simple aldonu la parametron:
 
 `landa_kodo=fr`
 
 La landkoda listo troviĝas en https://eo.wikipedia.org/wiki/ISO_3166-1.
+
+### Filtri laŭ organizo
+
+Aldonu la parametron `o=MALLONGA_ORGANIZA_NOMO` por listigi nur la eventojn de tiu organizo.
+
+Ekzemplo: `o=UEA`
+
+(La mallonga organiza nomo estas la nomo kiu apertas post `/o/` en la retadreso de organizo. Ekzemplo: `https://eventaservo.org/o/UEA`)
 
 ## UUID
 
