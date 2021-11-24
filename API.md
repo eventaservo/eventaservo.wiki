@@ -32,7 +32,7 @@ Ekzemplo: `o=UEA`
 
 (La mallonga organiza nomo estas la nomo kiu apertas post `/o/` en la retadreso de organizo. Ekzemplo: `https://eventaservo.org/o/UEA`)
 
-Oni povas filtri laŭ pluraj landoj. Ekzemplo: `o=UEA,Tejo`
+Oni povas filtri laŭ pluraj organizoj. Ekzemplo: `o=UEA,Tejo`
 
 ## UUID
 
