@@ -4,7 +4,7 @@ Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via [persona paĝo](h
 
 ## Listigi eventojn per API
 
-Sendu _GET Request_ al tiu specifa adreso kun la necesaj informoj:
+Sendu _GET Request_ al ĉi tiu specifa adreso kun la necesaj informoj:
 
 `https://eventaservo.org/api/v1/events.json?user_email=VIA_RETPOŜTADRESO&user_token=VIA_API_KODO&komenca_dato=DATO&fina_dato=DATO`
 
@@ -31,6 +31,8 @@ Aldonu la parametron `o=MALLONGA_ORGANIZA_NOMO` por listigi nur la eventojn de t
 Ekzemplo: `o=UEA`
 
 (La mallonga organiza nomo estas la nomo kiu apertas post `/o/` en la retadreso de organizo. Ekzemplo: `https://eventaservo.org/o/UEA`)
+
+Oni povas filtri laŭ pluraj landoj. Ekzemplo: `o=UEA,Tejo`
 
 ## UUID
 
