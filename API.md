@@ -1,5 +1,7 @@
 # Kiel uzi la API?
 
+La ĉefa dokumentato de API estas disponebla ĉe https://api.eventaservo.org
+
 Por uzi la API, oni bezonas kodon. Ĝi estas disponebla en via [persona paĝo](https://eventaservo.org/users/edit) de Eventa Servo. Aliĝu al Eventa Servo por krei API kodon.
 
 ## Listigi eventojn per API
