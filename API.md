@@ -1,68 +1,76 @@
 # API
 
-La nuna versio de la API estas **v2**. Tiu ĉi dokumento priskribas la haveblajn rimedojn.
-
-> **Noto:** La malnova API v1 estas ankoraŭ havebla ĉe `/api/v1/`, sed estas konsiderata heredaĵo. Novaj integraĵoj uzu API v2.
+> **Note / Noto:** The legacy API v1 is still available at `/api/v1/` but is considered deprecated. New integrations should use API v2. / La malnova API v1 estas ankoraŭ havebla ĉe `/api/v1/`, sed estas konsiderata heredaĵo. Novaj integraĵoj uzu API v2.
 
 ---
 
-## Interaga Dokumentaro
+## Interactive Documentation / Interaga Dokumentaro
 
+Full interactive docs (Redocly) are available at:
 Plena interaga dokumentaro (Redocly) haveblas ĉe:
 
 👉 **[https://eventaservo.org/docs/api/v2/](https://eventaservo.org/docs/api/v2/)**
 
-Tiu paĝo estas aŭtomate generita el la OpenAPI-specifo kaj permesas testi la finpunktojn rekte.
-
 ---
 
-## Bazaj Informoj
+## Overview / Superrigardo
 
-- **Baz-URL:** `https://eventaservo.org/api/v2`
-- **Formato:** JSON (ĉiam)
-- **Aŭtentigo:** JWT-portilo (`Authorization: Bearer <token>`)
-- **Malferma Specifo:** `openapi/v2.yaml` en la [kodo-deponejo](https://github.com/eventaservo/eventaservo)
+| | |
+|---|---|
+| **Base URL / Baz-URL** | `https://eventaservo.org/api/v2` |
+| **Format / Formato** | JSON |
+| **Auth / Aŭtentigo** | JWT Bearer token (`Authorization: Bearer <token>`) |
+| **Spec / Specifo** | `openapi/v2.yaml` in the [repository](https://github.com/eventaservo/eventaservo) / en la [deponejo](https://github.com/eventaservo/eventaservo) |
 
-### Aŭtentigo
+### Authentication / Aŭtentigo
 
-Por uzi la API-on vi bezonas **JWT-ĵetonon**. Vi povas akiri aŭ regeneri vian ĵetonon en via [uzanta agordo](https://eventaservo.org/uzanto/redaktu).
+**EN:** You need a JWT token to use the API. Generate or regenerate it in your [account settings](https://eventaservo.org/uzanto/redaktu). Send it as an HTTP header:
 
-La ĵetono devas esti sendita kiel HTTP-kaplino:
+```
+Authorization: Bearer <your_token>
+```
+
+Alternatively, use the `user_token` query parameter.
+
+**EO:** Por uzi la API-on vi bezonas JWT-ĵetonon. Vi povas akiri aŭ regeneri vian ĵetonon en via [uzanta agordo](https://eventaservo.org/uzanto/redaktu). Sendu ĝin kiel HTTP-kaplino:
 
 ```
 Authorization: Bearer <via_ĵetono>
 ```
 
-Alternative, vi povas sendi ĝin kiel parametro `user_token`.
+Alternative, uzu la parametron `user_token`.
 
+Missing, invalid, or expired tokens return `401 Unauthorized`. /
 Se la ĵetono mankas, estas malvalida aŭ eksvalidiĝis, la API respondas kun `401 Unauthorized`.
 
 ---
 
-## Finpunktoj
+## Endpoints / Finpunktoj
 
-### Listigi Eventojn
+### List Events / Listigi Eventojn
 
 ```
 GET /eventoj
 ```
 
-Listigas eventojn laŭ dato-periodo, lando aŭ organizo. Vi povas ankaŭ preni unuopan eventon per UUID.
+**EN:** List events by date range, country, or organization. You can also fetch a single event by UUID.
 
-**Parametroj (query):**
+**EO:** Listigas eventojn laŭ dato-periodo, lando aŭ organizo. Vi povas ankaŭ preni unuopan eventon per UUID.
 
-| Parametro | Tipo | Deviga | Priskribo |
-|-----------|------|--------|-----------|
-| `komenca_dato` | `string` (YYYY-MM-DD) | Jes¹ | Komenca dato de la filtra periodo |
-| `fina_dato` | `string` (YYYY-MM-DD) | Jes¹ | Fina dato de la filtra periodo |
-| `uuid` | `string` (UUID) | Jes¹ | UUID de specifa evento |
-| `landa_kodo` | `string` (2 literoj) | Ne | Filtrilo per lando (ekz. `BR`, `FR`) |
-| `o` | `string` | Ne | Filtrilo per organiza mallonga nomo (ekz. `UEA`) |
-| `speco` | `string` | Ne | Eventa speco (`kurso`, `Kunveno/Evento`, `Alia`, `Anonco`, `Konkurso`) |
+#### Parameters / Parametroj
 
-¹ **Necesas** `komenca_dato` + `fina_dato` **aŭ** `uuid`.
+| Parameter / Parametro | Type / Tipo | Required / Deviga | Description / Priskribo |
+|----------------------|-------------|-------------------|-------------------------|
+| `komenca_dato` | `string` (YYYY-MM-DD) | Yes¹ / Jes¹ | Start date / Komenca dato |
+| `fina_dato` | `string` (YYYY-MM-DD) | Yes¹ / Jes¹ | End date / Fina dato |
+| `uuid` | `string` (UUID) | Yes¹ / Jes¹ | Specific event UUID |
+| `landa_kodo` | `string` (2 chars) | No / Ne | Country code filter (e.g. `BR`, `FR`) |
+| `o` | `string` | No / Ne | Organization short name (e.g. `UEA`) |
+| `speco` | `string` | No / Ne | Event type (`kurso`, `Kunveno/Evento`, `Alia`, `Anonco`, `Konkurso`) |
 
-**Respondo 200 OK:**
+¹ **EN:** Either `komenca_dato` + `fina_dato` **or** `uuid` is required. / **EO:** Necesas `komenca_dato` + `fina_dato` **aŭ** `uuid`.
+
+#### Response 200 OK
 
 ```json
 [
@@ -95,7 +103,7 @@ Listigas eventojn laŭ dato-periodo, lando aŭ organizo. Vi povas ankaŭ preni u
 ]
 ```
 
-**Respondo 400 (mankas parametroj):**
+#### Response 400 (missing parameters / mankas parametroj)
 
 ```json
 {
@@ -105,21 +113,21 @@ Listigas eventojn laŭ dato-periodo, lando aŭ organizo. Vi povas ankaŭ preni u
 
 ---
 
-### Listigi Organizojn
+### List Organizations / Listigi Organizojn
 
 ```
 GET /organizations
 ```
 
-Listigas organizojn kaj iliajn detalojn.
+**EN:** List organizations and their details. **EO:** Listigas organizojn kaj iliajn detalojn.
 
-**Parametroj (query):**
+#### Parameters / Parametroj
 
-| Parametro | Tipo | Deviga | Priskribo |
-|-----------|------|--------|-----------|
-| `country_code` | `string` (2 literoj) | Ne | Filtrilo per landa kodo (ekz. `BR`, `NL`) |
+| Parameter / Parametro | Type / Tipo | Required / Deviga | Description / Priskribo |
+|----------------------|-------------|-------------------|-------------------------|
+| `country_code` | `string` (2 chars) | No / Ne | Country code filter (e.g. `BR`, `NL`) |
 
-**Respondo 200 OK:**
+#### Response 200 OK
 
 ```json
 [
@@ -143,18 +151,18 @@ Listigas organizojn kaj iliajn detalojn.
 
 ---
 
-## Medioj
+## Environments / Medioj
 
-| Medio | URL |
-|-------|-----|
-| Produktado | `https://eventaservo.org/api/v2` |
-| Testado | `https://testservilo.eventaservo.org/api/v2` |
+| Environment / Medio | URL |
+|--------------------|-----|
+| Production / Produktado | `https://eventaservo.org/api/v2` |
+| Staging / Testado | `https://testservilo.eventaservo.org/api/v2` |
 
 ---
 
-## Kontakto
+## Contact / Kontakto
 
-Se vi havas demandojn, petojn aŭ dubojn, kontaktu nin:
+**EN:** Questions, requests, or doubts? Get in touch. **EO:** Demandoj, petoj aŭ duboj? Kontaktu nin.
 
-- **Retpoŝto:** [fernando@eventaservo.org](mailto:fernando@eventaservo.org)
-- **Deponejo:** [github.com/eventaservo/eventaservo](https://github.com/eventaservo/eventaservo)
+- **Email / Retpoŝto:** [fernando@eventaservo.org](mailto:fernando@eventaservo.org)
+- **Repository / Deponejo:** [github.com/eventaservo/eventaservo](https://github.com/eventaservo/eventaservo)
